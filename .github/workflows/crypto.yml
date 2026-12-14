@@ -1,0 +1,29 @@
+name: OpenSSL crypto self-test
+
+on:
+  push:
+    branches: [feature/real-cryptography]
+    paths:
+      - "crypto/**"
+      - ".github/workflows/crypto.yml"
+  pull_request:
+    paths:
+      - "crypto/**"
+      - ".github/workflows/crypto.yml"
+  workflow_dispatch:
+
+jobs:
+  openssl-selftest:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++ libssl-dev
+      - name: Configure
+        run: cmake -S crypto -B build/crypto -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build/crypto --parallel 2
+      - name: Run cryptographic self-test
+        run: ctest --test-dir build/crypto --output-on-failure
