@@ -1,0 +1,19 @@
+name: SecureHome cryptography tests
+on:
+  push:
+    branches: [main, feature/end-to-end-crypto-integration]
+  pull_request:
+    branches: [main]
+jobs:
+  openssl-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install OpenSSL
+        run: sudo apt-get update && sudo apt-get install -y libssl-dev cmake g++
+      - name: Configure
+        run: cmake -S crypto -B crypto/build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build crypto/build --parallel 2
+      - name: Test
+        run: ctest --test-dir crypto/build --output-on-failure
