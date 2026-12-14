@@ -1,6 +1,7 @@
 #pragma once
 #include "CryptoManager.h"
 #include <cstdint>
+#include <map>
 #include <string>
 namespace securehome::protocol {
 using crypto::Bytes;
